@@ -1,0 +1,24 @@
+package bril
+
+type Hook func(*Error)
+
+var hooks []Hook
+
+func RegisterHook(h Hook) {
+	if h == nil {
+		return
+	}
+
+	hooks = append(hooks, h)
+}
+
+func runHooks(e *Error) {
+	for _, h := range hooks {
+		func() {
+			defer func() {
+				_ = recover()
+			}()
+			h(e)
+		}()
+	}
+}

@@ -36,5 +36,6 @@ func Wrap(err error, code Code, severity Severity, opts ...Option) *Error {
 		opt(e)
 	}
 
+	runHooks(e)
 	return e
 }
