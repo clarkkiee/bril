@@ -2,7 +2,7 @@ package bril
 
 import "errors"
 
-type Option func(*Error) {}
+type Option func(*Error)
 
 func Wrap(err error, code Code, severity Severity, opts ...Option) *Error {
 	if err == nil {
@@ -14,7 +14,6 @@ func Wrap(err error, code Code, severity Severity, opts ...Option) *Error {
 		return be
 	}
 
-
 	trace := captureStack(defaultStackSkip)
 	top := Frame{}
 	if len(trace) > 0 {
@@ -22,14 +21,14 @@ func Wrap(err error, code Code, severity Severity, opts ...Option) *Error {
 	}
 
 	e := &Error{
-		message: err.Error(),
-		code:    code,
+		message:  err.Error(),
+		code:     code,
 		severity: severity,
-		err:     err,
-		file: top.File,
-		line: top.Line,
-		trace: trace,
-		context: make(map[string]any),
+		err:      err,
+		file:     top.File,
+		line:     top.Line,
+		trace:    trace,
+		context:  make(map[string]any),
 	}
 
 	for _, opt := range opts {
