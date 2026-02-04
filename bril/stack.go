@@ -2,7 +2,6 @@ package bril
 
 import (
 	"runtime"
-	"strings"
 )
 
 const (
@@ -19,12 +18,8 @@ func captureStack(skip int) []Frame {
 
 	for {
 		frame, more := frames.Next()
-		funcName := frame.Function
-		if idx := strings.LastIndex(funcName, "/"); idx != -1 {
-			funcName = funcName[idx+1:]
-		}
 		out = append(out, Frame{
-			Function: funcName,
+			Function: trimFunction(frame.Function),
 			File:     frame.File,
 			Line:     frame.Line,
 		})

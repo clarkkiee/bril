@@ -4,9 +4,13 @@ package bril
 type Code string
 
 const (
-	CodeNotFound   Code = "NOT_FOUND"
-	CodeInternal   Code = "INTERNAL_ERROR"
-	CodeValidation Code = "VALIDATION_ERROR"
+	CodeNotFound     Code = "NOT_FOUND"
+	CodeInternal     Code = "INTERNAL_ERROR"
+	CodeValidation   Code = "VALIDATION_ERROR"
+	CodeUnauthorized Code = "UNAUTHORIZED"
+	CodeTimeout      Code = "TIMEOUT"
+	CodeConflict     Code = "CONFLICT"
+	CodeForbidden    Code = "FORBIDDEN"
 )
 
 type Severity string
@@ -64,7 +68,13 @@ func (e *Error) Line() int {
 }
 
 func (e *Error) Trace() []Frame {
-	return e.trace
+	if e.trace == nil {
+		return nil
+	}
+
+	out := make([]Frame, len(e.trace))
+	copy(out, e.trace)
+	return out
 }
 
 func (e *Error) Context() map[string]any {
@@ -73,4 +83,16 @@ func (e *Error) Context() map[string]any {
 		out[k] = v
 	}
 	return out
+}
+
+func (e *Error) HasContext() bool {
+	return e != nil && len(e.context) > 0
+}
+
+func (e *Error) Cause() error {
+	if e == nil {
+		return nil
+	}
+
+	return e.err
 }

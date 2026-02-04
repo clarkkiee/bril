@@ -12,6 +12,8 @@ func RegisterHook(h Hook) {
 	hooks = append(hooks, h)
 }
 
+// Hooks are executed synchronously.
+// Hooks must be fast and non-blocking.
 func runHooks(e *Error) {
 	for _, h := range hooks {
 		func() {
